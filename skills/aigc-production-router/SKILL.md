@@ -19,6 +19,12 @@ Within image: overseas short-drama poster prompts/visual direction select the co
 
 Read [references/production-contracts.md](references/production-contracts.md) when selecting output requirements, handoffs, cost controls, or cross-domain work. It contains type-specific acceptance conditions, especially for audio, 3D, research, and software.
 
+## Handoff and execution boundaries
+
+At a real handoff pass the current objective, authoritative sources and versions, confirmed locks, prohibitions, existing artifacts, next action and acceptance evidence as needed. Reuse current answers and newer authority; never overwrite with an old draft. Small one-off work needs no project page. A plan, generated asset, export, and verified deliverable are separate states.
+
+For existing JianYing/CapCut project refinement, explain the dedicated execution skill is unavailable; never substitute CLI, UI automation or a project editor. Do not start paid generation or modify projects as a route test.
+
 ## Tool availability
 
 Use `scripts/workflow_plan.py list`, `plan --domain image`, or `inventory` for local catalog/discovery checks. Local discovery proves files or executables exist; it does not prove account login, credits, plugin connection, or real output quality. Check the relevant provider with its own tools when actual generation is requested. Do not make network calls to every service at project start.

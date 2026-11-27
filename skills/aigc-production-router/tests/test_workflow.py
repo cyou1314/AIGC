@@ -71,10 +71,14 @@ class WorkflowTests(unittest.TestCase):
     def test_still_image_edit_uses_image_director(self):
         self.assertEqual(PLAN.plan('image', discovered={})['selected_lead'], 'aigc-image-director')
 
-    def test_existing_jianying_project_uses_postproduction_specialist(self):
+    def test_post_route_has_no_deleted_project_editors(self):
         result = PLAN.plan('post', discovered={})
-        self.assertEqual(result['selected_lead'], 'jianying-editing')
-        self.assertNotEqual(result['selected_lead'], 'aigc-manga-video-director')
+        self.assertEqual(result['selected_lead'], 'aigc-production-router')
+        names = {item['name'] for item in result['candidates']}
+        self.assertTrue({'auto-edit-video', 'ffmpeg'} <= names)
+        self.assertFalse({'jianying-editing', 'capcut-edit'} & names)
+        self.assertIn('没有专用执行技能', result['boundary'])
+        self.assertEqual(result['execution'], 'not-executed')
 
     def test_discovery_does_not_imply_execution_or_login(self):
         result = PLAN.plan('image', discovered={'aigc-image-director': ['/local/SKILL.md']})

@@ -1,6 +1,6 @@
 ---
 name: audio-to-prompt
-description: "Transcribe audio and fuse spoken content, emotion, tone, pacing, and sound cues into image/video generation prompts. Use when the user provides audio/video files or transcripts and asks for 提示词, prompt engineering, AIGC image/video prompts, emotional prompt fusion, voice-to-prompt, 音频转录, 情绪分析, 台词转分镜, or converting audio content into cinematic, manga, visual, storyboard, or video-generation prompts. Pair with $aigc-manga-video-director when the task also needs reference-video analysis, shot-by-shot camera movement, composition, storyboard tables, Seedance prompts, or manga/drama production direction."
+description: "Transcribe audio and fuse spoken content, emotion, tone, pacing, and sound cues into image/video generation prompts. Use when the user provides audio/video files or transcripts and asks for 提示词, prompt engineering, AIGC image/video prompts, emotional prompt fusion, voice-to-prompt, 音频转录, 情绪分析, 台词转分镜, or converting audio content into cinematic, manga, visual, storyboard, or video-generation prompts. For transcription only use transcribe; for audio production use aigc-audio-production. Pair with $aigc-manga-video-director when the task also needs reference-video analysis, shot-by-shot camera movement, composition, storyboard tables, Seedance prompts, or manga/drama production direction."
 ---
 
 # Audio To Prompt

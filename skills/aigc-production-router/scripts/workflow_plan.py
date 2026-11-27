@@ -23,6 +23,9 @@ def discover_skills():
         if not root.is_dir():
             continue
         for path in root.rglob('SKILL.md'):
+            # Packaged historical source snapshots are not active plugin skills.
+            if root == codex / 'plugins/cache' and (path.parent.parent.name != 'skills' or 'source-skills' in path.parts):
+                continue
             try:
                 text = path.read_text(encoding='utf-8-sig')
             except (OSError, UnicodeError):
@@ -53,7 +56,7 @@ def plan(domain, lead=None, discovered=None):
 
 def inventory():
     found = discover_skills()
-    bins = {name: shutil.which(name) for name in ['ffmpeg', 'ffprobe', 'capcut', 'blender', 'whisper-cli', 'whisper-cpp']}
+    bins = {name: shutil.which(name) for name in ['ffmpeg', 'ffprobe', 'blender', 'whisper-cli', 'whisper-cpp']}
     workspace, _, _ = runtime_paths()
     adapter = workspace / 'runtime/bin' / ('ffmpeg.exe' if os.name == 'nt' else 'ffmpeg')
     if bins['ffmpeg'] is None and adapter.is_file() and os.access(adapter, os.X_OK):

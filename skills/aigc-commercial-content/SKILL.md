@@ -24,7 +24,7 @@ For conversion-oriented work, connect attention → evidence/use → response. B
 - Presenter-led episode: `ai-host-video` only when its production contract fits.
 - Brand/dramatized ad: script as needed, then `aigc-manga-video-director` for shot work.
 - Supplied clip variants: `ad-multiplier` when its length and edit constraints fit.
-- Existing local draft or footage: `jianying-editing` / `auto-edit-video`; requested Higgsedit graphics: `video-editing`.
+- Raw footage needing conservative automatic speech cleanup: `auto-edit-video`. An existing JianYing/CapCut draft has no dedicated project-editing skill in this workflow; explain the limitation, do not substitute CLI or editor automation. Requested Higgsedit graphics: `video-editing` when available.
 
 Read the selected specialist's full SKILL.md before execution. Do not load or launch all candidates. Named UGC and hosting specialists are optional, not guaranteed installed. If one is unavailable, discover an available suitable tool or continue the authorized concept/prompt work here; for actual video, use an available production workflow and report any missing execution capability. Catalog presence is not connection proof.
 

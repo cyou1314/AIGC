@@ -2,7 +2,7 @@
 """Build private eight-module plugin, GPT compatibility files and original Codex snapshot.
 
 No account writes, network, installation, publishing or generation. Output is a new
-staging directory; validate manifests, exact 20-Skill coverage, archive paths and
+staging directory; validate manifests, exact 18-Skill coverage, archive paths and
 contained references before any upload. Run from a source checkout.
 """
 from pathlib import Path
@@ -120,7 +120,7 @@ def build(output):
       'extensions': {'com.openai': {'interface': {
         'displayName': mapping['display_name'],
         'shortDescription': '剧本、分镜、海报、声音与返修的一站式工作台',
-        'longDescription': '按任务选择八个专业入口，保留Seedance 2.5公司标准、原文与素材保护、实际证据及工具能力边界。附中文手册、GPT兼容文件和原20技能Codex源快照。',
+        'longDescription': '按任务选择八个专业入口，保留Seedance 2.5公司标准、原文与素材保护、实际证据及工具能力边界。附中文手册、GPT兼容文件和原18技能Codex源快照。',
         'developerName': 'AIGC Workflow', 'category': 'Productivity', 'capabilities': [],
         'defaultPrompt': ['按我的材料和目标选择一个主模块，直接完成所需结果。', '根据确认剧情写30秒Seedance 2.5完整版提示词。', '只检查这两条分镜的空间、道具和口型连续性。']
       }}}
@@ -169,7 +169,7 @@ def build(output):
     if len(manifest['extensions']['com.openai']['interface']['shortDescription']) > 30:
         raise ValueError('Plugin subtitle is too long')
     write(plugin / 'plugin.json', json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-    write(plugin / 'README.md', (DOCS / '使用手册.md').read_text() + '\n\n插件内docs包含安装指南/验收/快照，gpt-compatible包含可粘贴指令与18份分层知识。assets中的两个ZIP分别为GPT兼容包和Codex20技能源快照；它们是导入/复现材料，不是额外自动激活的工具。\n')
+    write(plugin / 'README.md', (DOCS / '使用手册.md').read_text() + '\n\n插件内docs包含安装指南/验收/快照，gpt-compatible包含可粘贴指令与18份分层知识。assets中的两个ZIP分别为GPT兼容包和Codex18技能源快照；它们是导入/复现材料，不是额外自动激活的工具。\n')
     for guide in GUIDES:
         write(plugin / 'docs' / guide, (DOCS / guide).read_text())
     write(plugin / 'docs/module-map.json', json.dumps(mapping, ensure_ascii=False, indent=2) + '\n')
@@ -186,7 +186,7 @@ def build(output):
                   '阅读本模块尚未读过或已更新的 [模块方法](references/workflow.md)，再按缺口读取匹配参考。'
                   '普通生产请求不触发Skill改写、重新打包、全仓测试或仓库同步；这些仅用于用户要求的工作流维护。\n')
         if m['name'] == 'aigc-workbench':
-            common += '\n' + master + '\n\n原20个Skill的覆盖表见 [总索引](references/index.md)。\n'
+            common += '\n' + master + '\n\n原18个Skill的覆盖表见 [总索引](references/index.md)。\n'
             write(skill / 'references/index.md', (DOCS / 'knowledge/00_总索引与调用地图.md').read_text())
         else:
             # Core locks belong in active skill instructions, not only retrieval.

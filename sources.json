@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.3.26",
+  "version": "1.3.27",
   "provenance": "THIRD_PARTY_NOTICES.md",
   "note": "Packaged snapshot, not upstream release verification. Private fixtures excluded.",
   "skills": [
@@ -16,7 +16,7 @@
       "path": "skills/aigc-commercial-content",
       "origin": "user-installed-workflow-snapshot",
       "files": 2,
-      "sha256_normalized_text": "74fc8cff36380117d6c21bfa60262cfd9640d7368e20e4ddaaf7edb200756b3c"
+      "sha256_normalized_text": "ee0f7324580408a6152c49aa57419861aa94b6265a413d4a5411a4b711df07ee"
     },
     {
       "name": "aigc-design-review",
@@ -51,7 +51,7 @@
       "path": "skills/aigc-production-router",
       "origin": "user-installed-workflow-snapshot",
       "files": 12,
-      "sha256_normalized_text": "549736c6dc68cce5c1a10ad56859a29827ffc9ef81ce686ed7d5641ec7cdf5cf"
+      "sha256_normalized_text": "079c5f61141868c92bdc3f230d24fd73fba47dbf7f8d23fd41e9d898006ea283"
     },
     {
       "name": "aigc-project-prompt-loop",
@@ -72,7 +72,7 @@
       "path": "skills/audio-to-prompt",
       "origin": "user-installed-workflow-snapshot",
       "files": 4,
-      "sha256_normalized_text": "b323c6f1a7324c443eb0551b63ad775167d855ab90b1e69958356255c9917026"
+      "sha256_normalized_text": "db6f74318be02db79365426561ef4720695b506409311a1c0472710d87641ef0"
     },
     {
       "name": "auto-edit-video",
@@ -95,13 +95,6 @@
       }
     },
     {
-      "name": "capcut-edit",
-      "path": "skills/capcut-edit",
-      "origin": "user-installed-workflow-snapshot",
-      "files": 15,
-      "sha256_normalized_text": "c8a5618170be5263ccf18f975b6e7b714d608edded29d144961ad0b05a1482cb"
-    },
-    {
       "name": "ffmpeg",
       "path": "skills/ffmpeg",
       "origin": "user-installed-workflow-snapshot",
@@ -122,13 +115,6 @@
       }
     },
     {
-      "name": "jianying-editing",
-      "path": "skills/jianying-editing",
-      "origin": "user-installed-workflow-snapshot",
-      "files": 9,
-      "sha256_normalized_text": "0b4849c8c42555622747bf559d3710b434cf5378836def1ae19b711dd185d2e9"
-    },
-    {
       "name": "obsidian-codex-knowledge-loop",
       "path": "skills/obsidian-codex-knowledge-loop",
       "origin": "user-installed-workflow-snapshot",
@@ -140,7 +126,7 @@
       "path": "skills/prompt-optimizer",
       "origin": "user-installed-workflow-snapshot",
       "files": 6,
-      "sha256_normalized_text": "484a438bea5d37d6b43307644eff869b21b56dfd1b1bd288218edae84500f5fe"
+      "sha256_normalized_text": "abd942324b3362365dbe5897764450c3bdb8178b6bfd3b4b914922e4f1568c7c"
     },
     {
       "name": "storyboard-image-replacer",

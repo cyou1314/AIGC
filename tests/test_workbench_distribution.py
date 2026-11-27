@@ -29,8 +29,8 @@ class WorkbenchDistributionTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
 
-    def test_all_twenty_original_source_trees_are_direct_and_byte_identical(self):
-        self.assertEqual(self.integrity['original_skill_count'],20)
+    def test_all_eighteen_original_source_trees_are_direct_and_byte_identical(self):
+        self.assertEqual(self.integrity['original_skill_count'],18)
         self.assertEqual(len({x['source'] for x in self.integrity['files']}),len(self.integrity['files']))
         for item in self.integrity['files']:
             with self.subTest(source=item['source']):
@@ -42,7 +42,7 @@ class WorkbenchDistributionTests(unittest.TestCase):
     def test_eight_portable_entrypoints_not_twenty_eight(self):
         entries=list((self.plugin/'skills').glob('*/SKILL.md'))
         self.assertEqual(len(entries),8)
-        self.assertEqual(sum(len(list((p.parent/'source-skills').glob('*/SKILL.md'))) for p in entries),20)
+        self.assertEqual(sum(len(list((p.parent/'source-skills').glob('*/SKILL.md'))) for p in entries),18)
 
     def test_active_entries_keep_deep_sources_optional_and_current_locks_active(self):
         # Generated instructions are the host's loading contract, not a latency benchmark.

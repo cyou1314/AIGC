@@ -1,6 +1,6 @@
 ---
 name: prompt-optimizer
-description: "Use when a request explicitly or implicitly needs reusable instructions for another model or tool; a draft prompt is vague, conflicting, incomplete, repetitive, or hard to use; a costly generation or agent run is imminent; a failed output is being retried; the target, source material, output, or acceptance criteria changed; or a specialist is about to deliver a final prompt that may need expression-level quality assurance. Do not use to replace direct task completion or specialist domain decisions."
+description: "Use when a request explicitly or implicitly needs reusable instructions for another model or tool; a draft prompt is vague, conflicting, incomplete, repetitive, or hard to use; a costly generation or agent run is imminent; a failed output is being retried; the target, source material, output, or acceptance criteria changed; or a specialist identifies a concrete expression defect in a final prompt. Simple, clear tasks do not require a separate pass. Do not use to replace direct task completion or specialist domain decisions."
 ---
 
 # Prompt Optimizer
@@ -26,7 +26,7 @@ For explicit spreadsheet prompt-section deletion / storyboard-prompt-trimmer, us
 在以下任一可观察条件成立时，静默检查 Prompt 质量；不要向用户播报“已启动优化”：
 
 - 草稿含糊、冲突、不完整、重复或难以直接复制；
-- 用户在描述交给另一个模型或工具执行的指令，即使没有使用“Prompt”或“优化”；
+- 用户明确要求优化，或交给另一个模型或工具的指令确有表达问题；清晰简单的指令不强制另走一轮；
 - Prompt 即将用于图片、视频、Agent 操作或其他有明显时间、额度或返工成本的执行；
 - 用户反馈生成失败、要求重试或已经反复修正；
 - 目标工具、模型、输入素材、输出格式或验收标准发生变化；
@@ -41,6 +41,8 @@ For explicit spreadsheet prompt-section deletion / storyboard-prompt-trimmer, us
 | `退回专业 Skill` | 问题涉及专业事实、参数、素材解释、冲突或缺失 | 指出需要专业确认的准确字段，交回权威 Skill；不得猜测修复 |
 
 `辅助修正` 允许合并重复的全局规则、删除空洞装饰语，以及把已经确定的内容整理为更清晰的顺序。它不得通过“让表达更专业”新增含义、扩大约束或补造细节。指代只有在专业内容中存在唯一明确对象时才能改写；“那里”“这样”“按分镜”等无法从现有证据唯一解析时，必须选择 `退回专业 Skill`。
+
+已确认的剧情、人物动机、对白、镜头、动作、表演与风格属于主导专家的创作意图。实质创意变化交回主导专家并遵守用户授权；默认只解决表述歧义、遗漏、重复和冲突，不用润色重写。
 
 以下内容均为专业保护字段，本 Skill 不得独立更改、推断、删除或替换：
 

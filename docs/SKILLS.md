@@ -1,6 +1,6 @@
 # Skill目录与调用边界
 
-本仓库包含20个本地Skill；9种生产路由不是9个都能独立生成的本地引擎。外部专家Skill随插件提供，不打包在这里。
+本仓库包含18个本地Skill；9种生产路由不是9个都能独立生成的本地引擎。外部专家Skill随插件提供，不打包在这里。
 
 | 本地Skill | 职责 | 常用配合 |
 |---|---|---|
@@ -20,8 +20,6 @@
 | [prompt-optimizer](../skills/prompt-optimizer/SKILL.md) | 指令澄清、约束冲突与工具专用提示优化 | 编剧/导演或目标工具 |
 | [aigc-output-qc](../skills/aigc-output-qc/SKILL.md) | 实际视频与连接镜头验收、返修判定 | 真实视频、分镜、生成记录 |
 | [storyboard-image-replacer](../skills/storyboard-image-replacer/SKILL.md) | 图片分镜板按格替换，保留其他区域 | 已有板、目标图、图像工具 |
-| [jianying-editing](../skills/jianying-editing/SKILL.md) | 安全检查/编辑现有剪映或CapCut工程 | CLI、备份、编辑器验收 |
-| [capcut-edit](../skills/capcut-edit/SKILL.md) | CapCut CLI操作配方与工程编辑 | 已确认CLI结构及工程副本 |
 | [auto-edit-video](../skills/auto-edit-video/SKILL.md) | 本地原始口播自动保守粗剪 | 本地媒体、内部工程、导出 |
 | [obsidian-codex-knowledge-loop](../skills/obsidian-codex-knowledge-loop/SKILL.md) | 持久项目页、生成/交付回执、收尾与知识升级 | 所有类型、实际证据 |
 
@@ -29,7 +27,7 @@
 
 - 新项目不明确：路由Skill先判断；已有专家请求直接使用专家。
 - 新故事：编剧；已确认剧本做镜头：导演；连续多轮叙事：项目循环协调。
-- 实拍原口播粗剪：auto-edit-video；已有剪映草稿：jianying-editing；只换编码/抽帧：ffmpeg。
+- 实拍原口播粗剪：auto-edit-video；已有剪映草稿精修：说明暂无专用执行能力，不自动调用CLI或替代工程编辑；只换编码/抽帧：ffmpeg。
 - 海报排版：canvas-design；人物/服饰/场景/局部编辑：image-director；UI网页：frontend-design；显式设计审稿：aigc-design-review。按当前动作选主导，不强制串联。
 - 只要讲稿/提示词不触发生成；真实成片请求需要实际文件与相应验收。
 - QC Skill当前专门负责视频，不自动覆盖模型、音乐、表格；这些由对应分支验收。

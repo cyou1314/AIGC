@@ -28,7 +28,7 @@ Source repository: `{repo}`. Discovered user Skills: `$HOME/.agents/skills`.
 Runtime configuration: `{config}`. Read its vault AGENTS.md only when AIGC project memory is needed.
 New or mixed AIGC deliverable: `aigc-production-router`; explicit specialists and existing projects take priority.
 Seedance shot/video direction: `aigc-manga-video-director`; image design/editing: `aigc-image-director`;
-existing Jianying/剪映 projects: `jianying-editing`. Preserve source media and user edits.
+existing Jianying/剪映 project refinement: state that no dedicated execution skill is available; do not use CLI or substitute automated project editing. Preserve source media and user edits.
 Do not invoke paid generation, publish, upload private assets or sync repositories during initialization.
 Do not modify platform-managed CODEX_HOME. Source templates remain portable.
 {END}
