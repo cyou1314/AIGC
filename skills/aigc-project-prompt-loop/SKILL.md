@@ -43,7 +43,7 @@ When the user says `开始`:
 1. For an established or complex cross-turn project, use `obsidian-codex-knowledge-loop` to recover the existing page or create one if useful; read the current snapshot and update stale details from authoritative inputs. Small one-off work does not require a page.
 2. Identify available materials and record authoritative inputs, constraints, output root, and one next step on the project page.
 3. If video/reference footage is present, move directly to video analysis.
-4. If a script is present, treat it as a valid starting material: extract characters, scenes, emotional beats, and then route character/staging work to `aigc-manga-video-director`.
+4. If a script is present, distinguish approved narrative from work needing narrative decisions. For requested script diagnosis, writing or repair, or unresolved causality, character motivation, scene purpose or dialogue that blocks direction, route first to `aigc-screenwriter`; diagnosis alone does not authorize rewriting. Pass its confirmed narrative, remaining uncertainties and protected facts to `aigc-manga-video-director`. If the narrative is already approved and only camera, staging or visual prompts are needed, extract characters, scenes and emotional beats and go directly to the director without reopening approved dialogue. A script is valid starting material, but its presence alone does not prove narrative approval.
 5. If no material is present, ask the user for the first asset needed: reference video, storyboard board, character references, scene references, script, or target prompt goal.
 6. Briefly state the current phase and what will happen next.
 

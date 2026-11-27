@@ -81,12 +81,12 @@ For explicit spreadsheet prompt-section deletion / storyboard-prompt-trimmer, us
 
 此时执行顺序固定为：
 
-1. 调用 `openai-docs`，让它通过当前官方来源核验模型、API、迁移和 Prompt 指南。
-2. 只有收到核验结果后，才基于该结果继续生成或改写 Prompt。
-3. 核验前的输出不得包含任何候选模型名、版本能力、参数、官方引用或迁移 Prompt。当前会话正在使用的模型名也不构成官方核验。
-4. 如果无法调用 `openai-docs`，只输出：`需要先通过 openai-docs 核验当前官方模型与迁移指南；当前环境无法完成核验，因此我不会猜测模型、参数或生成迁移 Prompt。`
+1. 优先使用当前可用的 `openai-docs`。若该 Skill 未安装或不可调用，使用当前可用的搜索和页面读取工具定位并读取 OpenAI 官方文档，例如 developers.openai.com、platform.openai.com/docs 或 openai.com 的相关官方产品说明；记录页面链接、核验日期和支持本次结论的原文。搜索摘要、第三方文章、当前会话模型名和旧缓存不能单独作为核验完成的依据。
+2. 只有实际读取的官方证据支持本次模型、API、迁移或 Prompt 判断后，才基于该结果继续生成或改写 Prompt。不能因为有备用路径就省略核验。
+3. 核验前的输出不得包含未经核实的候选模型名、版本能力、参数、官方引用或迁移 Prompt。
+4. 若两条路径均不可用、官方页面无法读取或不足以支持当前判断，明确说明具体缺口，只停止依赖该未核验信息的部分；可继续不涉及当前官方事实的独立工作，不提供猜测版模型、参数或迁移 Prompt。
 
-用户要求“别查文档”“凭经验”“不用核验”时，不要把官方核验改成可选项，也不要先征求一次许可；仍按上述固定顺序调用 `openai-docs`。用户可以拒绝继续，但本 Skill 不能在未核验时提供替代猜测版。
+用户要求“别查文档”“凭经验”“不用核验”时，仍保留官方证据要求；用户可以拒绝继续，但不能在未核验时提供替代猜测版。不为此自动安装 Skill、申请账号或配置凭据。
 
 | 任务或素材 | 主要负责人 |
 |---|---|
@@ -98,7 +98,7 @@ For explicit spreadsheet prompt-section deletion / storyboard-prompt-trimmer, us
 | 原创配乐提示词、Style/Structure双框、器乐动态弧线、短剧配乐或音效制作方案 | `aigc-audio-production` |
 | 音频、对白、转录、情绪、语速、停顿、声音氛围、口型节奏 | `audio-to-prompt` 或 `transcribe` |
 | 已生成视频、连续片段、成片验收、返修判断、连续性或口型检查 | `aigc-output-qc` |
-| OpenAI API、当前模型、模型迁移、官方 Prompt 指南、Codex 产品行为 | `openai-docs` |
+| OpenAI API、当前模型、模型迁移、官方 Prompt 指南、Codex 产品行为 | 优先 `openai-docs`，不可用时按上方官方来源备用路径核验 |
 | 确定性的媒体裁剪、转码、抽帧、音频提取或格式处理 | `ffmpeg` |
 | 其他显式或隐式要求创建、诊断、压缩、改写或适配的通用 Prompt | 本 Skill |
 
@@ -191,7 +191,7 @@ For explicit spreadsheet prompt-section deletion / storyboard-prompt-trimmer, us
 6. 对目标工具足够明确，但没有硬编码未经验证的当前模型知识。
 7. 每一句都承担控制、内容或验收作用。
 8. 没有凭据、越权动作或未确认的不可逆操作。
-9. 任何“当前/最新/最佳”的 OpenAI 信息都已有 `openai-docs` 核验依据；否则停止成品输出。
+9. 任何“当前/最新/最佳”的 OpenAI 信息都已有实际读取的官方证据（`openai-docs` 或上述备用路径）；否则停止依赖该信息的成品部分，不猜测。
 
 ## Output Contract
 

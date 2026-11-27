@@ -19,8 +19,8 @@ Transform audio into a prompt-ready creative brief: transcript, content summary,
    - Separate directly observed audio cues from transcript-only inference.
    - Mark uncertainty when emotion is inferred from words rather than heard from audio.
    - Capture emotional trajectory, not only one label.
-8. Convert the analysis into a prompt brief using `scripts/build_prompt_brief.py` when a structured reusable output is useful.
-9. Write the final generation prompt for the requested target: image, video, storyboard, manga panel, voiceover moodboard, or generic prompt text.
+8. Convert the analysis into a prompt brief using `scripts/build_prompt_brief.py` when a structured reusable output is useful. Its schema v2 output has `status: needs_fusion`, the complete `transcript` and source path, a display-only summary, incomplete `prompt_materials`, and `generation_request`. It is an intermediate fusion request, not a final generation prompt. Do not use the shortened summary as authoritative dialogue or pass the brief straight to a generation service; read the complete transcript and actual audio evidence for the requested range. Older briefs labeled `final_prompt` are also intermediate requests and require the same specialist review.
+9. Write the final generation prompt for the requested target: image, video, storyboard, manga panel, voiceover moodboard, or generic prompt text. Resolve required subject, setting, action, timing and sound controls from authorized evidence; retain unknowns and ask only for blocking facts rather than filling them by guesswork. For shot-by-shot camera or blocking, hand the brief to `aigc-manga-video-director` and deliver one merged final prompt. The script itself neither listens to audio nor completes this step.
 
 ## Pairing With Video Analysis
 

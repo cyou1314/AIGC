@@ -29,40 +29,40 @@ def build_brief(args: argparse.Namespace) -> dict:
     zh = language == "zh"
 
     if medium == "video" and zh:
-        final_prompt = (
-            f"根据这段音频内容生成视频提示词：{summarize(transcript)} "
+        generation_request = (
+            f"根据这段音频内容生成视频提示词：{transcript} "
             f"情绪弧线是：{emotion}。将情绪融合进节奏、镜头运动、光线、人物表情、"
             f"肢体动作和声音氛围中。视觉风格：{style}。"
         )
     elif medium == "image" and zh:
-        final_prompt = (
-            f"根据这段音频内容生成图像提示词：{summarize(transcript)} "
+        generation_request = (
+            f"根据这段音频内容生成图像提示词：{transcript} "
             f"把情绪转化为可见的表情、姿态和环境氛围：{emotion}。"
             f"视觉风格：{style}。包含主体、场景、动作、光线、构图和避免项。"
         )
     elif zh:
-        final_prompt = (
-            f"将这段音频内容转化为生成提示词：{summarize(transcript)} "
+        generation_request = (
+            f"将这段音频内容转化为生成提示词：{transcript} "
             f"把情绪线索（{emotion}）融合进主体、场景、动作、氛围、节奏和风格。"
             f"视觉风格：{style}。"
         )
     elif medium == "video":
-        final_prompt = (
-            f"Create a video prompt based on this audio content: {summarize(transcript)} "
+        generation_request = (
+            f"Create a video prompt based on this audio content: {transcript} "
             f"The emotional arc is {emotion}. Use pacing, camera movement, lighting, "
             f"character expression, and sound atmosphere to make the emotion visible. "
             f"Style: {style}."
         )
     elif medium == "image":
-        final_prompt = (
-            f"Create an image prompt based on this audio content: {summarize(transcript)} "
+        generation_request = (
+            f"Create an image prompt based on this audio content: {transcript} "
             f"Show the emotion as visible behavior and atmosphere: {emotion}. "
             f"Style: {style}. Include subject, setting, expression, lighting, composition, "
             f"and negative constraints."
         )
     else:
-        final_prompt = (
-            f"Convert this audio content into a generation prompt: {summarize(transcript)} "
+        generation_request = (
+            f"Convert this audio content into a generation prompt: {transcript} "
             f"Fuse the emotional cues ({emotion}) into subject, setting, action, atmosphere, "
             f"rhythm, and style. Style: {style}."
         )
@@ -72,17 +72,23 @@ def build_brief(args: argparse.Namespace) -> dict:
             "summary": "转录摘要",
             "emotion": "情绪与声音线索",
             "materials": "提示词素材",
-            "prompt": "最终提示词",
+            "prompt": "待融合指令（不是最终生成提示词）",
+            "transcript": "完整转录（权威输入）",
         },
         "en": {
             "summary": "Transcript Summary",
             "emotion": "Emotion and Sound Cues",
             "materials": "Prompt Materials",
-            "prompt": "Final Prompt",
+            "prompt": "Fusion Request (Not a Final Generation Prompt)",
+            "transcript": "Full Transcript (Authoritative Input)",
         },
     }.get(language, {})
 
     return {
+        "schema_version": 2,
+        "status": "needs_fusion",
+        "transcript_path": str(args.transcript.resolve()),
+        "transcript": transcript,
         "language": language,
         "medium": medium,
         "style": style,
@@ -98,7 +104,7 @@ def build_brief(args: argparse.Namespace) -> dict:
             "sound_atmosphere": "",
             "avoid": "",
         },
-        "final_prompt": final_prompt,
+        "generation_request": generation_request,
         "_headings": headings,
     }
 
@@ -122,6 +128,11 @@ def to_markdown(brief: dict) -> str:
     }
     return "\n".join(
         [
+            "状态：待专业融合，未形成最终生成提示词。" if zh else "Status: needs specialist fusion; not a final generation prompt.",
+            "",
+            f"## {h['transcript']}",
+            brief["transcript"],
+            "",
             f"## {h['summary']}",
             brief["transcript_summary"],
             "",
@@ -141,7 +152,7 @@ def to_markdown(brief: dict) -> str:
             f"- {labels['avoid']}: {materials['avoid']}",
             "",
             f"## {h['prompt']}",
-            brief["final_prompt"],
+            brief["generation_request"],
             "",
         ]
     )
