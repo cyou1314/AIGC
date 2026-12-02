@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.3.28",
+  "version": "1.3.29",
   "provenance": "THIRD_PARTY_NOTICES.md",
   "note": "Packaged snapshot, not upstream release verification. Private fixtures excluded.",
   "skills": [
@@ -29,15 +29,15 @@
       "name": "aigc-image-director",
       "path": "skills/aigc-image-director",
       "origin": "user-installed-workflow-snapshot",
-      "files": 19,
-      "sha256_normalized_text": "36ccb014ce31cacf899b8cbc357f3397dfb0fa91f6a2f7fd64213ab36a39232b"
+      "files": 20,
+      "sha256_normalized_text": "2dae28785a49d74a1903b12f98139d61af5b13382b8197bb80c46494aa7bb804"
     },
     {
       "name": "aigc-manga-video-director",
       "path": "skills/aigc-manga-video-director",
       "origin": "user-installed-workflow-snapshot",
-      "files": 32,
-      "sha256_normalized_text": "a69e0746071b9ef33b125c14782f35d66d1fdbca1577f3c782a4b1edabe3b0b3"
+      "files": 33,
+      "sha256_normalized_text": "85c5f2442e4e997b4f4bf39bd8fc4afa4125828a3b9fe7f071a6ed3fd380192d"
     },
     {
       "name": "aigc-output-qc",

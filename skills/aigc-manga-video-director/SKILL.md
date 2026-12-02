@@ -17,6 +17,10 @@ For storyboard/prompt work, read [公司导演优化标准](references/company-d
 
 Read the same reference for paired cut/transition design, world-versus-screen state, speaker/listener/OS handling, selected-row protection and layered evidence checks. Output one complete replacement when asked for full prompts, plus brief directing rationale outside the generation block. User requests override defaults; current company standards supersede conflicting older defaults, not the story or physics.
 
+## Short-Drama Performance and Pacing
+
+For short-drama expression, acting intensity, dialogue reactions or pacing optimization, including shortdrama-storyboard-director, read [短剧表演与节奏融合](references/shortdrama-performance-pacing.md). This merges the useful methods from the supplied v1.1.0 and v2-rapid packages into this existing Skill, not two additional installations. Use visible, causally triggered performance and readable timing; preserve dialogue, assets, current locks and emotional intent. Do not inherit fixed shot-duration quotas, front-face-only expressions, universal emotion bans, mandatory four/seven-block layouts or automatic lighting changes. Current company standards and the user’s task contract remain authoritative.
+
 ## Existing-Prompt Review Mode
 
 When revising a company storyboard/video prompt, preserve the source duration when feasible and retain an exact duration line at the end of every copyable prompt. With the user’s standing authorization, adjust timing or split only when genuinely necessary, explain source and new durations, and honor explicit locks; do not add “约”. Avoid unrelated changes while making proportionate, necessary connected edits. Calibrate rather than erase emotion, and check state continuity and visual distinction within and across available adjacent boards. Apply [公司提示词审查](references/company-prompt-review.md).
