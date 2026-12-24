@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.3.29",
+  "version": "1.3.30",
   "provenance": "THIRD_PARTY_NOTICES.md",
   "note": "Packaged snapshot, not upstream release verification. Private fixtures excluded.",
   "skills": [
@@ -22,8 +22,8 @@
       "name": "aigc-design-review",
       "path": "skills/aigc-design-review",
       "origin": "user-installed-workflow-snapshot",
-      "files": 4,
-      "sha256_normalized_text": "6d98e50c20938b91cd73c8262138bf78ef0d6f639fd0d522626b3bf589731f2b"
+      "files": 6,
+      "sha256_normalized_text": "ad670ebb5ba4c80f96f75a8b441b4b8e1c34eb12e692386c29b7a7bb9998b32c"
     },
     {
       "name": "aigc-image-director",
@@ -36,8 +36,8 @@
       "name": "aigc-manga-video-director",
       "path": "skills/aigc-manga-video-director",
       "origin": "user-installed-workflow-snapshot",
-      "files": 33,
-      "sha256_normalized_text": "85c5f2442e4e997b4f4bf39bd8fc4afa4125828a3b9fe7f071a6ed3fd380192d"
+      "files": 35,
+      "sha256_normalized_text": "8bb27ba22d73d20edbfdfbddcdc5e7b2be2dc66d21a278d4ddc5545e4718356a"
     },
     {
       "name": "aigc-output-qc",
@@ -118,15 +118,15 @@
       "name": "obsidian-codex-knowledge-loop",
       "path": "skills/obsidian-codex-knowledge-loop",
       "origin": "user-installed-workflow-snapshot",
-      "files": 4,
-      "sha256_normalized_text": "22fed6ecdd06affe4cc55a50ebd3b157f20834cbd5fe516cfb5f374582bf106d"
+      "files": 6,
+      "sha256_normalized_text": "5e19868df49d3c1954d623b95bc855d0bb904290b562500272224feb785443fb"
     },
     {
       "name": "prompt-optimizer",
       "path": "skills/prompt-optimizer",
       "origin": "user-installed-workflow-snapshot",
-      "files": 6,
-      "sha256_normalized_text": "07d63bceb50ab696dcd3b4b4b4e308e6fc0aa9de65fe0dad3bf4741d369b1fc9"
+      "files": 7,
+      "sha256_normalized_text": "736662149bcbe9e7b7653aefee1872a9535c2b4ab25de591b988ab3dd5084cde"
     },
     {
       "name": "storyboard-image-replacer",
