@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.3.31",
+  "version": "1.3.32",
   "provenance": "THIRD_PARTY_NOTICES.md",
   "note": "Packaged snapshot, not upstream release verification. Private fixtures excluded.",
   "skills": [
@@ -36,8 +36,8 @@
       "name": "aigc-manga-video-director",
       "path": "skills/aigc-manga-video-director",
       "origin": "user-installed-workflow-snapshot",
-      "files": 35,
-      "sha256_normalized_text": "8bb27ba22d73d20edbfdfbddcdc5e7b2be2dc66d21a278d4ddc5545e4718356a"
+      "files": 36,
+      "sha256_normalized_text": "3f74fe465a3b6879ed520d903b2faa7b22afac28e34bf6af2f2ac1bcdfe7ca28"
     },
     {
       "name": "aigc-output-qc",
@@ -58,7 +58,7 @@
       "path": "skills/aigc-project-prompt-loop",
       "origin": "user-installed-workflow-snapshot",
       "files": 3,
-      "sha256_normalized_text": "efcdb9b1e0e09e1e739f5978ce91105d97d7bd110e68ce279e8328ac38100519"
+      "sha256_normalized_text": "552c7653561012f298053ae16af3edacb512084793678c22dc5e71596e12cc50"
     },
     {
       "name": "aigc-screenwriter",

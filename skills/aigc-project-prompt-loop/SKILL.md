@@ -123,6 +123,8 @@ Default video storyboards and prompts to Seedance 2.5 across projects unless the
 
 ### 5. Revision Loop
 
+For Seedance 2.5 revisions, use the [judgment principles and acceptance scorecard](../aigc-manga-video-director/references/seedance-25-revision-principles-scorecard.md) to check tradeoffs and delivery evidence.
+
 When the user gives修改意见:
 
 1. Choose the base: the version the user identifies, otherwise the latest confirmed complete prompt for the correct episode/board. Distinguish accepted work, an unaccepted candidate and actual media; never silently combine versions. If the base is ambiguous and changes the edit, ask which version.
